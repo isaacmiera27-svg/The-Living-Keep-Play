@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.release.assets.*.name, 'channel.json')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
